@@ -1,0 +1,24 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local TARGET_REMOTE_NAME = "ReplicaSignal"
+local SPAM_COUNT = 20
+local DELAY_TIME = 0.05
+
+local PET_LIST = {
+    "VipDragon999",
+    "Super_Rainbow_Midas",
+    "Mega_Cat",
+    "Golden_Dog"
+}
+
+local success, remote = pcall(function()
+    return ReplicatedStorage:FindFirstChild(TARGET_REMOTE_NAME, true)
+end)
+
+if success and remote and remote:IsA("RemoteEvent") then
+    for i = 1, SPAM_COUNT do
+        local randomPet = PET_LIST[math.random(1, #PET_LIST)]
+        remote:FireServer(randomPet)
+        task.wait(DELAY_TIME)
+    end
+end
